@@ -2,7 +2,7 @@ name: lci1 action
 
 on:
   schedule:
-    - cron: '5,12,20,28,37,47,58 * * * *'
+    - cron: '*/5 * * * *'
   
   workflow_dispatch:
 
