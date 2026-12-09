@@ -1,0 +1,33 @@
+name: nrjhits action
+
+on:
+  schedule:
+    - cron: '0 */7 * * *'
+  
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    
+      - uses: actions/checkout@v3
+
+      - name: config
+        run: |
+          git config --global user.email "<>"
+          git config --global user.name "nrjhits bot"
+      
+      - name: updating nrjhits
+        run: python3 res/26-3/nrjhits.py > res/26-3/nrjhits.m3u8
+        
+      - name: git add
+        run: |
+          git add -A
+          ls -la 
+          
+      - name: commit & push
+        run: |
+          git pull origin main
+          git commit -m "nrjhits updated"
+          git push origin main
