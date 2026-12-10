@@ -20,6 +20,8 @@ jobs:
       
       - name: updating nrjhits
         run: python3 res/26-3/nrjhits.py > res/26-3/nrjhits.m3u8
+        env:
+          NRJ_MASTER_URL: ${{ secrets.NRJ_MASTER_URL }}
         
       - name: git add
         run: |
