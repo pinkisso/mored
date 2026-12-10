@@ -18,10 +18,37 @@ jobs:
           git config --global user.email "<>"
           git config --global user.name "nrjhits bot"
       
-      - name: updating nrjhits
-        run: python3 res/26-3/nrjhits.py > res/26-3/nrjhits.m3u8
+      
+      - name: Test NRJ CDN with curl
         env:
           NRJ_MASTER_URL: ${{ secrets.NRJ_MASTER_URL }}
+        run: |
+          echo "Testing NRJ CDN..."
+      
+          STATUS=$(curl -sS -L \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0" \
+            -H "Referer: https://www.nrj.fr/nrj-hits" \
+            -H "Origin: https://www.nrj.fr" \
+            -H "Accept: application/vnd.apple.mpegurl,*/*" \
+            -o res/26-3/nrjhits.m3u8 \
+            -w "%{http_code}" \
+            "$NRJ_MASTER_URL")
+      
+          echo "HTTP STATUS: $STATUS"
+      
+          if [ "$STATUS" != "200" ]; then
+            echo "NRJ CDN request failed"
+            head -c 300 res/26-3/nrjhits.m3u8
+            exit 1
+          fi
+      
+          if ! grep -q "#EXTM3U" res/26-3/nrjhits.m3u8; then
+            echo "Invalid M3U8 playlist"
+            exit 1
+          fi
+      
+          echo "NRJ Hits playlist successfully downloaded"
+
         
       - name: git add
         run: |
