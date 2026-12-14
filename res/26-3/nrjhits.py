@@ -1,11 +1,11 @@
-import re
 import urllib.request
 from html.parser import HTMLParser
 from urllib.parse import urlparse, parse_qs
+from pathlib import Path
 
 PAGE_URL = "https://tvradiozap.eu/index.php/f/3/r/nrj/ty/tv"
 
-OUTPUT_FILE = "nrjhits.m3u8"
+OUTPUT_FILE = Path(__file__).resolve().parent / "nrjhits.m3u8"
 
 STREAM_BASE = (
     "https://nrjhits.nrjaudio.fm/hls/live/2122694/nrjhits/"
@@ -46,7 +46,6 @@ class NRJParser(HTMLParser):
             if STREAM_BASE in href:
                 query = parse_qs(urlparse(href).query)
 
-                # Accept the tokenized URL only
                 if "hdnts" in query or "hdntl" in query:
                     self.stream_url = href
 
@@ -72,10 +71,7 @@ def get_nrj_stream():
     parser.feed(html)
 
     if not parser.stream_url:
-        raise RuntimeError(
-            "Tokenized NRJ Hits URL not found "
-            "(data-tv=513, data-idx=1394)."
-        )
+        raise RuntimeError("Tokenized NRJ Hits URL not found.")
 
     return parser.stream_url
 
@@ -89,11 +85,9 @@ def generate_playlist(stream_url):
 {stream_url}
 """
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
-        file.write(playlist)
+    OUTPUT_FILE.write_text(playlist, encoding="utf-8")
 
-    print(f"Successfully generated {OUTPUT_FILE}")
-    print("Tokenized NRJ Hits URL extracted.")
+    print(f"Successfully generated: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
