@@ -1,8 +1,9 @@
-import re
 import urllib.request
 from html.parser import HTMLParser
 from urllib.parse import urlparse, parse_qs, unquote
 from pathlib import Path
+import re
+import sys
 
 PAGE_URL = "https://tvradiozap.eu/index.php/f/3/r/nrj/ty/tv"
 
@@ -15,9 +16,7 @@ HEADERS = {
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/131.0.0.0 Safari/537.36"
-    ),
-    "Accept": "text/html,application/xhtml+xml,*/*",
-    "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
+    )
 }
 
 
@@ -54,9 +53,7 @@ class NRJParser(HTMLParser):
             self.in_target = False
 
 
-def get_nrj_token():
-
-    print("Fetching TVRadioZap page...")
+def main():
 
     request = urllib.request.Request(
         PAGE_URL,
@@ -70,54 +67,26 @@ def get_nrj_token():
     parser.feed(html)
 
     if not parser.token:
-        raise RuntimeError("NRJ Hits hdnts token not found.")
+        raise RuntimeError("NRJ Hits token not found.")
 
-    # Convert the token format to the hdntl format.
     token = unquote(parser.token)
 
-    # Replace the acl value with the required encoded value.
     token = re.sub(
         r"~acl=[^~]*",
         "~acl=%2f*",
         token
     )
 
-    # Add hdntl data parameter.
     token = token.replace(
         "~hmac=",
         "~data=hdntl~hmac="
     )
 
-    return token
-
-
-def generate_playlist(token):
-
     variants = [
-        {
-            "bandwidth": 4810000,
-            "codec": "avc1.4D4028",
-            "resolution": "1920x1080",
-            "id": 1,
-        },
-        {
-            "bandwidth": 2770000,
-            "codec": "avc1.4D401F",
-            "resolution": "1280x720",
-            "id": 2,
-        },
-        {
-            "bandwidth": 1260000,
-            "codec": "avc1.4D401E",
-            "resolution": "854x480",
-            "id": 3,
-        },
-        {
-            "bandwidth": 750000,
-            "codec": "avc1.4D401E",
-            "resolution": "640x360",
-            "id": 4,
-        },
+        (4810000, "avc1.4D4028", "1920x1080", 1),
+        (2770000, "avc1.4D401F", "1280x720", 2),
+        (1260000, "avc1.4D401E", "854x480", 3),
+        (750000, "avc1.4D401E", "640x360", 4),
     ]
 
     lines = [
@@ -126,16 +95,13 @@ def generate_playlist(token):
         "#EXT-X-INDEPENDENT-SEGMENTS",
     ]
 
-    for variant in variants:
-
-        bandwidth = variant["bandwidth"]
-        variant_id = variant["id"]
+    for bandwidth, codec, resolution, variant_id in variants:
 
         lines.append(
             f'#EXT-X-STREAM-INF:BANDWIDTH={bandwidth},'
             f'AVERAGE-BANDWIDTH={bandwidth},'
-            f'CODECS="{variant["codec"]},mp4a.40.2",'
-            f'RESOLUTION={variant["resolution"]},'
+            f'CODECS="{codec},mp4a.40.2",'
+            f'RESOLUTION={resolution},'
             f'FRAME-RATE=25.000,'
             f'STABLE-VARIANT-ID="{variant_id}"'
         )
@@ -149,16 +115,11 @@ def generate_playlist(token):
         encoding="utf-8"
     )
 
-    print(f"Successfully generated: {OUTPUT_FILE}")
-    print("Generated 4 NRJ Hits quality variants.")
-
 
 if __name__ == "__main__":
 
     try:
-        token = get_nrj_token()
-        generate_playlist(token)
-
+        main()
     except Exception as error:
-        print(f"ERROR: {error}")
+        print(f"ERROR: {error}", file=sys.stderr)
         raise
