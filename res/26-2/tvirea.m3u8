@@ -1,4 +1,4 @@
 #EXTM3U
 #EXT-X-VERSION:3
 #EXT-X-STREAM-INF:BANDWIDTH=1972967,RESOLUTION=1280x720,CODECS="avc1.640029,mp4a.40.2"
-https://video-auth4.iol.pt/live_tvi_reality/live_tvi_reality/edge_servers/tvireality-720_passthrough/chunks.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMTYvMjAyNiA4OjU2OjM0IFBNJmhhc2hfdmFsdWU9OVpPc3FMQjhvU3NGbkU2dk5WOWhMUT09JnZhbGlkbWludXRlcz0xNDQwJmlkPWZkOGE4ODY5LWNiMTQtNGJhZC1hOWVmLTg0NzFjOTFiMjM0ZA==
+https://video-auth4.iol.pt/live_tvi_reality/live_tvi_reality/edge_servers/tvireality-720_passthrough/chunks.m3u8?wmsAuthSign=
