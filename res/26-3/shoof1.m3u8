@@ -2,12 +2,12 @@
 #EXT-X-VERSION:3
 #EXT-X-INDEPENDENT-SEGMENTS
 #EXT-X-STREAM-INF:BANDWIDTH=6688000,AVERAGE-BANDWIDTH=6155600,CODECS="avc1.64002a,mp4a.40.2",RESOLUTION=1920x1080,FRAME-RATE=50.000
-https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1797918325~acl=%2f*~data=hdntl~hmac=5d59a921bb323dca4692e5f62da84b674b2d71d71e3ec24e689154f5cb630ce0/master1080.m3u8
+https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1798069880~acl=%2f*~data=hdntl~hmac=c598e6ffefd4284421cd3e6910af88e299865e1f04664f0635a91c6003d2d74c/master1080.m3u8
 #EXT-X-STREAM-INF:BANDWIDTH=3696000,AVERAGE-BANDWIDTH=3405600,CODECS="avc1.640020,mp4a.40.2",RESOLUTION=1280x720,FRAME-RATE=50.000
-https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1797918325~acl=%2f*~data=hdntl~hmac=5d59a921bb323dca4692e5f62da84b674b2d71d71e3ec24e689154f5cb630ce0/master720.m3u8
+https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1798069880~acl=%2f*~data=hdntl~hmac=c598e6ffefd4284421cd3e6910af88e299865e1f04664f0635a91c6003d2d74c/master720.m3u8
 #EXT-X-STREAM-INF:BANDWIDTH=2259840,AVERAGE-BANDWIDTH=2085600,CODECS="avc1.64001f,mp4a.40.2",RESOLUTION=960x540,FRAME-RATE=50.000
-https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1797918325~acl=%2f*~data=hdntl~hmac=5d59a921bb323dca4692e5f62da84b674b2d71d71e3ec24e689154f5cb630ce0/master540.m3u8
+https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1798069880~acl=%2f*~data=hdntl~hmac=c598e6ffefd4284421cd3e6910af88e299865e1f04664f0635a91c6003d2d74c/master540.m3u8
 #EXT-X-STREAM-INF:BANDWIDTH=1302400,AVERAGE-BANDWIDTH=1205600,CODECS="avc1.64001f,mp4a.40.2",RESOLUTION=800x450,FRAME-RATE=50.000
-https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1797918325~acl=%2f*~data=hdntl~hmac=5d59a921bb323dca4692e5f62da84b674b2d71d71e3ec24e689154f5cb630ce0/master450.m3u8
+https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1798069880~acl=%2f*~data=hdntl~hmac=c598e6ffefd4284421cd3e6910af88e299865e1f04664f0635a91c6003d2d74c/master450.m3u8
 #EXT-X-STREAM-INF:BANDWIDTH=584320,AVERAGE-BANDWIDTH=545600,CODECS="avc1.64001f,mp4a.40.2",RESOLUTION=604x340,FRAME-RATE=50.000
-https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1797918325~acl=%2f*~data=hdntl~hmac=5d59a921bb323dca4692e5f62da84b674b2d71d71e3ec24e689154f5cb630ce0/master340.m3u8
+https://liveakgrns.alkassdigital.net/hls/live/20003219/shooflivevssaua/hdntl=exp=1798069880~acl=%2f*~data=hdntl~hmac=c598e6ffefd4284421cd3e6910af88e299865e1f04664f0635a91c6003d2d74c/master340.m3u8
