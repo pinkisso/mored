@@ -40,6 +40,11 @@ CHANNELS = [
         "file": "res/26-3/nowtv1.m3u8"
     },
     {
+        "name": "Haber Global",
+        "id": 772,
+        "file": "res/26-3/global1.m3u8"
+    },
+    {
         "name": "ATV",
         "id": 816,
         "file": "res/26-3/atv1.m3u8"
