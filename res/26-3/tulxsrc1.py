@@ -45,6 +45,11 @@ CHANNELS = [
         "file": "res/26-3/global1.m3u8"
     },
     {
+        "name": "Krt",
+        "id": 773,
+        "file": "res/26-3/krt1.m3u8"
+    },
+    {
         "name": "ATV",
         "id": 816,
         "file": "res/26-3/atv1.m3u8"
